@@ -1,0 +1,391 @@
+[
+  {
+    "question": "春节活动什么时候结束？",
+    "retrieve_ok": true,
+    "answer_ok": true,
+    "citation_ok": true,
+    "retrieve_ms": 148.7,
+    "generate_ms": 1390.6,
+    "refused": false,
+    "answer": "春节活动于 2026 年 2 月 14 日 23:59 结束 [资料 2]。",
+    "citations": [
+      {
+        "n": 2,
+        "source": "spring-activity.md",
+        "score": 0.632,
+        "text": "## 活动时间\n\n2026 年 2 月 1 日 10:00 至 2026 年 2 月 14 日 23:59。"
+      }
+    ]
+  },
+  {
+    "question": "退款多久能到账？",
+    "retrieve_ok": true,
+    "answer_ok": true,
+    "citation_ok": true,
+    "retrieve_ms": 132.2,
+    "generate_ms": 1362.5,
+    "refused": false,
+    "answer": "退款审核通过后，一般1-3个工作日到账；若通过银行卡渠道，可能延长至5个工作日。如超过7个工作日未到账，需联系在线客服[资料 1]。",
+    "citations": [
+      {
+        "n": 1,
+        "source": "refund-faq.md",
+        "score": 0.867,
+        "text": "## 退款到账时间\n\n审核通过后，退款一般 1-3 个工作日到账。银行卡渠道可能延长至 5 个工作日。\n如超过 7 个工作日未到账，请联系在线客服。"
+      }
+    ]
+  },
+  {
+    "question": "什么条件可以申请退款？",
+    "retrieve_ok": true,
+    "answer_ok": true,
+    "citation_ok": true,
+    "retrieve_ms": 175.6,
+    "generate_ms": 1286.8,
+    "refused": false,
+    "answer": "未消费的充值订单可在支付后7天内申请退款；已消费的订单（如已购买道具、已抽卡）不支持退款[资料 1]。",
+    "citations": [
+      {
+        "n": 1,
+        "source": "refund-faq.md",
+        "score": 0.689,
+        "text": "## 退款条件\n\n未消费的充值订单可在支付后 7 天内申请退款。已消费的订单（如已购买道具、已抽卡）不支持退款。"
+      }
+    ]
+  },
+  {
+    "question": "服务器故障怎么补偿？",
+    "retrieve_ok": true,
+    "answer_ok": true,
+    "citation_ok": true,
+    "retrieve_ms": 155.2,
+    "generate_ms": 1735.4,
+    "refused": false,
+    "answer": "服务器故障导致活动无法参与的，按影响时长补偿：影响1小时以内补偿50钻石；影响1-4小时补偿200钻石；影响超过4小时补偿500钻石加限定头像框[资料 1]。",
+    "citations": [
+      {
+        "n": 1,
+        "source": "compensation.md",
+        "score": 0.802,
+        "text": "## 服务器故障补偿\n\n因服务器故障导致活动无法参与的，按影响时长补偿：\n- 影响 1 小时以内：补偿 50 钻石；\n- 影响 1-4 小时：补偿 200 钻石；\n- 影响超过 4 小时：补偿 500 钻石 + 限定头像框。"
+      }
+    ]
+  },
+  {
+    "question": "活动奖励在哪里领取？",
+    "retrieve_ok": true,
+    "answer_ok": true,
+    "citation_ok": true,
+    "retrieve_ms": 144.1,
+    "generate_ms": 1142.6,
+    "refused": false,
+    "answer": "活动奖励通过邮件发放，玩家需在30天内领取，逾期作废[资料 1]。",
+    "citations": [
+      {
+        "n": 1,
+        "source": "spring-activity.md",
+        "score": 0.661,
+        "text": "## 奖励发放\n\n积分累计达到 100 分可兑换限定皮肤「春日游园」。\n奖励将在活动结束后 7 个工作日内通过邮件发放，请在 30 天内领取，逾期作废。"
+      }
+    ]
+  },
+  {
+    "question": "组队玩法需要几个人？",
+    "retrieve_ok": true,
+    "answer_ok": true,
+    "citation_ok": true,
+    "retrieve_ms": 164.6,
+    "generate_ms": 786.8,
+    "refused": false,
+    "answer": "组队玩法需要两个人[资料 1]。",
+    "citations": [
+      {
+        "n": 1,
+        "source": "spring-activity.md",
+        "score": 0.713,
+        "text": "## 玩法说明\n\n活动采用双人组队玩法。玩家邀请好友组成队伍，每日完成 3 个任务获得积分。\n任务包括：登录游戏、完成一场对战、分享活动页。"
+      }
+    ]
+  },
+  {
+    "question": "违规使用外挂会有什么处罚？",
+    "retrieve_ok": true,
+    "answer_ok": true,
+    "citation_ok": true,
+    "retrieve_ms": 168.2,
+    "generate_ms": 931.6,
+    "refused": false,
+    "answer": "违规使用外挂将取消获奖资格并冻结账号7天[资料 1]。",
+    "citations": [
+      {
+        "n": 1,
+        "source": "spring-activity.md",
+        "score": 0.703,
+        "text": "## 注意事项\n\n活动期间如发现使用外挂、多开等违规行为，将取消获奖资格并冻结账号 7 天。"
+      }
+    ]
+  },
+  {
+    "question": "退款失败了应该怎么办？",
+    "retrieve_ok": true,
+    "answer_ok": true,
+    "citation_ok": true,
+    "retrieve_ms": 163.2,
+    "generate_ms": 1032.9,
+    "refused": false,
+    "answer": "资料未提及退款失败的处理方式[资料 2][资料 3][资料 4]。",
+    "citations": [
+      {
+        "n": 2,
+        "source": "refund-faq.md",
+        "score": 0.667,
+        "text": "## 退款流程\n\n1. 进入「客服中心 - 充值问题」提交工单；\n2. 提供订单号与支付截图；\n3. 客服审核通过后，退款将原路返回。"
+      },
+      {
+        "n": 3,
+        "source": "refund-faq.md",
+        "score": 0.598,
+        "text": "## 退款到账时间\n\n审核通过后，退款一般 1-3 个工作日到账。银行卡渠道可能延长至 5 个工作日。\n如超过 7 个工作日未到账，请联系在线客服。"
+      },
+      {
+        "n": 4,
+        "source": "refund-faq.md",
+        "score": 0.555,
+        "text": "## 退款条件\n\n未消费的充值订单可在支付后 7 天内申请退款。已消费的订单（如已购买道具、已抽卡）不支持退款。"
+      }
+    ]
+  },
+  {
+    "question": "补偿通过什么方式发放？",
+    "retrieve_ok": true,
+    "answer_ok": true,
+    "citation_ok": true,
+    "retrieve_ms": 149.1,
+    "generate_ms": 813.7,
+    "refused": false,
+    "answer": "补偿通过邮件发放 [资料 5]。",
+    "citations": [
+      {
+        "n": 5,
+        "source": "spring-activity.md",
+        "score": 0.459,
+        "text": "## 奖励发放\n\n积分累计达到 100 分可兑换限定皮肤「春日游园」。\n奖励将在活动结束后 7 个工作日内通过邮件发放，请在 30 天内领取，逾期作废。"
+      }
+    ]
+  },
+  {
+    "question": "限定皮肤需要多少积分兑换？",
+    "retrieve_ok": true,
+    "answer_ok": true,
+    "citation_ok": true,
+    "retrieve_ms": 135.1,
+    "generate_ms": 966.1,
+    "refused": false,
+    "answer": "限定皮肤「春日游园」需要 100 分积分兑换 [资料 1]。",
+    "citations": [
+      {
+        "n": 1,
+        "source": "spring-activity.md",
+        "score": 0.691,
+        "text": "## 奖励发放\n\n积分累计达到 100 分可兑换限定皮肤「春日游园」。\n奖励将在活动结束后 7 个工作日内通过邮件发放，请在 30 天内领取，逾期作废。"
+      }
+    ]
+  },
+  {
+    "question": "春节活动的开始时间是？",
+    "retrieve_ok": true,
+    "answer_ok": true,
+    "citation_ok": true,
+    "retrieve_ms": 198.9,
+    "generate_ms": 1057.8,
+    "refused": false,
+    "answer": "春节活动的开始时间是2026年2月1日10:00 [资料 2]。",
+    "citations": [
+      {
+        "n": 2,
+        "source": "spring-activity.md",
+        "score": 0.668,
+        "text": "## 活动时间\n\n2026 年 2 月 1 日 10:00 至 2026 年 2 月 14 日 23:59。"
+      }
+    ]
+  },
+  {
+    "question": "如何申请退款？",
+    "retrieve_ok": true,
+    "answer_ok": true,
+    "citation_ok": true,
+    "retrieve_ms": 159.9,
+    "generate_ms": 1277.1,
+    "refused": false,
+    "answer": "进入「客服中心 - 充值问题」提交工单，提供订单号与支付截图；客服审核通过后，退款将原路返回 [资料 1]。",
+    "citations": [
+      {
+        "n": 1,
+        "source": "refund-faq.md",
+        "score": 0.696,
+        "text": "## 退款流程\n\n1. 进入「客服中心 - 充值问题」提交工单；\n2. 提供订单号与支付截图；\n3. 客服审核通过后，退款将原路返回。"
+      }
+    ]
+  },
+  {
+    "question": "退款需要满足什么条件？",
+    "retrieve_ok": true,
+    "answer_ok": true,
+    "citation_ok": true,
+    "retrieve_ms": 141.8,
+    "generate_ms": 1509.3,
+    "refused": false,
+    "answer": "退款需满足：订单未消费，且在支付后7天内申请[资料 1]。已消费订单（如已购买道具、已抽卡）不支持退款[资料 1]。",
+    "citations": [
+      {
+        "n": 1,
+        "source": "refund-faq.md",
+        "score": 0.682,
+        "text": "## 退款条件\n\n未消费的充值订单可在支付后 7 天内申请退款。已消费的订单（如已购买道具、已抽卡）不支持退款。"
+      }
+    ]
+  },
+  {
+    "question": "补偿标准是多少？",
+    "retrieve_ok": true,
+    "answer_ok": true,
+    "citation_ok": true,
+    "retrieve_ms": 138.8,
+    "generate_ms": 2616.7,
+    "refused": false,
+    "answer": "补偿标准分三类：服务器故障按影响时长补偿，1小时内50钻石，1–4小时200钻石，超4小时500钻石加限定头像框[资料 2]；误操作原则上不补偿，仅因系统提示不清可酌情补偿，单账号每月限1次[资料 3]；奖励发放异常经核实后补发并额外补偿100钻石[资料 4]。",
+    "citations": [
+      {
+        "n": 2,
+        "source": "compensation.md",
+        "score": 0.542,
+        "text": "## 服务器故障补偿\n\n因服务器故障导致活动无法参与的，按影响时长补偿：\n- 影响 1 小时以内：补偿 50 钻石；\n- 影响 1-4 小时：补偿 200 钻石；\n- 影响超过 4 小时：补偿 500 钻石 + 限定头像框。"
+      },
+      {
+        "n": 3,
+        "source": "compensation.md",
+        "score": 0.508,
+        "text": "## 误操作补偿\n\n因玩家误操作导致的道具消耗，原则上不予补偿。\n如为系统提示不清晰导致，可酌情补偿，单账号每月上限 1 次。"
+      },
+      {
+        "n": 4,
+        "source": "compensation.md",
+        "score": 0.449,
+        "text": "## 奖励发放异常\n\n奖励未按时发放的，玩家可在活动结束后 15 天内提交工单。\n核实后 3 个工作日内补发，并额外补偿 100 钻石。"
+      }
+    ]
+  },
+  {
+    "question": "活动奖励什么时候发放？",
+    "retrieve_ok": true,
+    "answer_ok": true,
+    "citation_ok": true,
+    "retrieve_ms": 162.6,
+    "generate_ms": 885.0,
+    "refused": false,
+    "answer": "活动奖励将在活动结束后7个工作日内通过邮件发放[资料 2]。",
+    "citations": [
+      {
+        "n": 2,
+        "source": "spring-activity.md",
+        "score": 0.722,
+        "text": "## 奖励发放\n\n积分累计达到 100 分可兑换限定皮肤「春日游园」。\n奖励将在活动结束后 7 个工作日内通过邮件发放，请在 30 天内领取，逾期作废。"
+      }
+    ]
+  },
+  {
+    "question": "组队有什么要求？",
+    "retrieve_ok": true,
+    "answer_ok": true,
+    "citation_ok": true,
+    "retrieve_ms": 123.7,
+    "generate_ms": 1735.3,
+    "refused": false,
+    "answer": "组队要求为双人组队，玩家需邀请好友组成队伍[资料 2]。此外，参与组队的前提是账号等级达到 20 级且完成实名认证，每个账号仅可绑定一次队伍[资料 1]。",
+    "citations": [
+      {
+        "n": 2,
+        "source": "spring-activity.md",
+        "score": 0.634,
+        "text": "## 玩法说明\n\n活动采用双人组队玩法。玩家邀请好友组成队伍，每日完成 3 个任务获得积分。\n任务包括：登录游戏、完成一场对战、分享活动页。"
+      },
+      {
+        "n": 1,
+        "source": "spring-activity.md",
+        "score": 0.736,
+        "text": "## 参与条件\n\n账号等级达到 20 级，且完成实名认证的玩家可参与。每个账号仅可绑定一次队伍。"
+      }
+    ]
+  },
+  {
+    "question": "使用外挂会怎样？",
+    "retrieve_ok": true,
+    "answer_ok": true,
+    "citation_ok": true,
+    "retrieve_ms": 158.7,
+    "generate_ms": 1073.6,
+    "refused": false,
+    "answer": "使用外挂将取消获奖资格并冻结账号7天[资料 1]。",
+    "citations": [
+      {
+        "n": 1,
+        "source": "spring-activity.md",
+        "score": 0.676,
+        "text": "## 注意事项\n\n活动期间如发现使用外挂、多开等违规行为，将取消获奖资格并冻结账号 7 天。"
+      }
+    ]
+  },
+  {
+    "question": "退款失败怎么办？",
+    "retrieve_ok": true,
+    "answer_ok": true,
+    "citation_ok": false,
+    "retrieve_ms": 148.5,
+    "generate_ms": 1036.2,
+    "refused": false,
+    "answer": "资料未提及退款失败的处理方式[资料 1-4]。",
+    "citations": []
+  },
+  {
+    "question": "补偿怎么发放？",
+    "retrieve_ok": true,
+    "answer_ok": true,
+    "citation_ok": true,
+    "retrieve_ms": 156.6,
+    "generate_ms": 2329.4,
+    "refused": false,
+    "answer": "补偿通过邮件发放，玩家需在30天内领取，逾期作废[资料 5]。对于奖励发放异常，核实后3个工作日内补发并额外补偿100钻石[资料 2]。服务器故障补偿按影响时长对应钻石及限定头像框，未说明发放方式，但结合资料5的通用规则，应为邮件发放。",
+    "citations": [
+      {
+        "n": 5,
+        "source": "spring-activity.md",
+        "score": 0.451,
+        "text": "## 奖励发放\n\n积分累计达到 100 分可兑换限定皮肤「春日游园」。\n奖励将在活动结束后 7 个工作日内通过邮件发放，请在 30 天内领取，逾期作废。"
+      },
+      {
+        "n": 2,
+        "source": "compensation.md",
+        "score": 0.631,
+        "text": "## 奖励发放异常\n\n奖励未按时发放的，玩家可在活动结束后 15 天内提交工单。\n核实后 3 个工作日内补发，并额外补偿 100 钻石。"
+      }
+    ]
+  },
+  {
+    "question": "皮肤兑换需要多少积分？",
+    "retrieve_ok": true,
+    "answer_ok": true,
+    "citation_ok": true,
+    "retrieve_ms": 154.3,
+    "generate_ms": 877.8,
+    "refused": false,
+    "answer": "皮肤兑换需要 100 分积分 [资料 1]。",
+    "citations": [
+      {
+        "n": 1,
+        "source": "spring-activity.md",
+        "score": 0.681,
+        "text": "## 奖励发放\n\n积分累计达到 100 分可兑换限定皮肤「春日游园」。\n奖励将在活动结束后 7 个工作日内通过邮件发放，请在 30 天内领取，逾期作废。"
+      }
+    ]
+  }
+]
