@@ -30,6 +30,7 @@ rewrite ∈ {none, llm}
 ### 2. 配置模型（Pydantic）
 
 ```python
+#Retrieval检索
 class RetrievalConfig(BaseModel):
     chunk_size: int = 500
     chunk_overlap: int = 80
