@@ -160,6 +160,90 @@ class Answer:
 
 
 # ---------------------------------------------------------------------------
+# 冲突处理
+# ---------------------------------------------------------------------------
+
+
+class ConflictResolver:
+    """处理同一文档多版本冲突（新旧规则同时有效期内）。"""
+
+    def __init__(self, strategy: Literal["filter", "weight", "explicit"] = "explicit"):
+        self.strategy = strategy
+
+    def resolve(self, hits: list[Hit], question: str) -> tuple[list[Hit], str | None]:
+        """
+        检测并处理版本冲突。
+        返回：处理后的 hits + 可选的冲突提示文本（供 Prompt 使用）
+        """
+        # 按 doc_id 分组，检测版本冲突
+        doc_groups: dict[str, list[Hit]] = {}
+        for h in hits:
+            doc_id = h.chunk.metadata.get("doc_id", "")
+            if doc_id not in doc_groups:
+                doc_groups[doc_id] = []
+            doc_groups[doc_id].append(h)
+
+        # 找出有多个版本的 doc_id
+        conflicts = {doc_id: versions for doc_id, versions in doc_groups.items() if len(versions) > 1}
+
+        if not conflicts:
+            return hits, None
+
+        log.info("检测到 %d 个文档存在版本冲突，策略: %s", len(conflicts), self.strategy)
+
+        if self.strategy == "filter":
+            # 过滤：只保留 effective_from 最新的版本
+            filtered = []
+            for doc_id, versions in doc_groups.items():
+                if len(versions) > 1:
+                    # 按 effective_from 排序，取最新
+                    latest = max(versions, key=lambda h: h.chunk.metadata.get("effective_from", ""))
+                    filtered.append(latest)
+                else:
+                    filtered.extend(versions)
+            return filtered, None
+
+        elif self.strategy == "weight":
+            # 加权：新版本分数提升，旧版本降低
+            weighted = []
+            for doc_id, versions in doc_groups.items():
+                sorted_v = sorted(
+                    versions,
+                    key=lambda h: h.chunk.metadata.get("effective_from", ""),
+                    reverse=True,
+                )
+                for i, h in enumerate(sorted_v):
+                    # 最新版本权重 1.2，次新 0.8，依次递减
+                    weight = 1.2 if i == 0 else 0.8 ** i
+                    h.score = round(h.score * weight, 4)
+                    weighted.append(h)
+            return sorted(weighted, key=lambda h: h.score, reverse=True), None
+
+        else:  # explicit
+            # 显式说明：保留所有版本，生成冲突提示供 LLM 参考
+            conflict_prompt = self._build_conflict_prompt(conflicts)
+            return hits, conflict_prompt
+
+    def _build_conflict_prompt(self, conflicts: dict[str, list[Hit]]) -> str:
+        """构建给 LLM 的冲突提示文本。"""
+        lines = ["【注意：以下资料存在版本差异，请在回答中明确说明依据的版本】"]
+        for doc_id, versions in conflicts.items():
+            sorted_v = sorted(
+                versions,
+                key=lambda h: h.chunk.metadata.get("effective_from", ""),
+            )
+            title = sorted_v[0].title
+            lines.append(f"\n【{title}】存在 {len(versions)} 个版本：")
+            for v in sorted_v:
+                eff = v.chunk.metadata.get("effective_from", "未知日期")
+                ver = v.chunk.metadata.get("version", "未知版本")
+                snippet = v.chunk.text[:100].replace("\n", " ")
+                lines.append(f"  - 版本 {ver}（生效日期：{eff}）：{snippet}...")
+        lines.append("\n请根据用户问题的上下文，判断应依据哪个版本回答，或明确告知用户存在版本差异。")
+        return "\n".join(lines)
+
+
+# ---------------------------------------------------------------------------
 # 索引构建
 # ---------------------------------------------------------------------------
 
@@ -399,6 +483,10 @@ class QAService:
         queries = self._rewrite(question, history)
         hits = self._hybrid_search(queries)
 
+        # 【冲突处理】检测并处理版本冲突（默认策略：explicit 显式说明）
+        resolver = ConflictResolver(strategy="explicit")
+        hits, conflict_prompt = resolver.resolve(hits, question)
+
         if not hits:
             return Answer(
                 question=question,
@@ -408,7 +496,12 @@ class QAService:
                 refused=True,
             )
 
-        prompt = PROMPT.format(context=self._build_context(hits), question=question)
+        # 构建 Prompt，如有冲突提示则加入
+        context = self._build_context(hits)
+        if conflict_prompt:
+            context = f"{conflict_prompt}\n\n{context}"
+
+        prompt = PROMPT.format(context=context, question=question)
         result: ChatResult = self.llm.chat(
             [{"role": "user", "content": prompt}],
             temperature=self.temperature,
@@ -474,6 +567,7 @@ def main() -> int:
     parser.add_argument("--min-score", type=float, default=0.55)
     parser.add_argument("--rewrite", action="store_true", help="开启 LLM 查询改写")
     parser.add_argument("--eval-out", default=str(DEFAULT_EVAL_OUT), help="评估结果 CSV 输出路径")
+    parser.add_argument("-v", "--verbose", action="store_true", help="显示检索详情（每条命中的分数与来源）")
     args = parser.parse_args()
 
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s %(levelname)s %(message)s")
@@ -498,6 +592,20 @@ def main() -> int:
     ans = service.ask(args.question)
     print(f"\n[trace_id] {ans.trace_id}")
     print(f"[latency] {ans.latency_ms} ms  [tokens] {ans.tokens}  [cost] ¥{ans.cost_cny:.6f}")
+
+    if args.verbose:
+        if ans.hits:
+            print(f"\n--- 检索详情（命中 {len(ans.hits)} 条） ---")
+            for i, h in enumerate(ans.hits):
+                doc_id = h.chunk.metadata.get("doc_id", "?")
+                heading = h.chunk.metadata.get("heading_path") or h.chunk.metadata.get("heading") or ""
+                loc = f" · {heading}" if heading else ""
+                print(f"  [{i + 1}] score={h.score:.4f}  {h.title}{loc} ({doc_id})")
+                snippet = h.chunk.text[:80].replace("\n", " ")
+                print(f"      {snippet}...")
+        else:
+            print("\n--- 检索详情：无命中（已拒答） ---")
+
     print(f"\n{ans.answer}")
     if ans.citations:
         print("\n--- 引用 ---")
