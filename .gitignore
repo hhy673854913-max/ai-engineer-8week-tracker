@@ -13,6 +13,9 @@ venv/
 htmlcov/
 .tmp/
 
+node_modules/
+.node_modules/
+
 # ---- 密钥与本地配置 ----
 .env
 .env.*
